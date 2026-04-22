@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Auth UI</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 320px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #667eea;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .toggle {
+            text-align: center;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2 id="title">Signup</h2>
+
+        <div id="signupBox">
+            <input id="username" placeholder="Full Name">
+            <input id="email" placeholder="Email">
+            <input id="password" type="password" placeholder="Password">
+            <input id="dob" type="date">
+            <button onclick="signup()">Signup</button>
+        </div>
+
+        <div id="loginBox" style="display:none;">
+            <input id="loginEmail" placeholder="Email">
+            <input id="loginPassword" type="password" placeholder="Password">
+            <button onclick="login()">Login</button>
+        </div>
+
+        <div class="toggle" onclick="toggle()">Switch</div>
+    </div>
+
+    <script>
+
+        function toggle() {
+            signupBox.style.display =
+                signupBox.style.display === "none" ? "block" : "none";
+
+            loginBox.style.display =
+                loginBox.style.display === "none" ? "block" : "none";
+        }
+
+        function signup() {
+            fetch("http://localhost:3000/auth/signup", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    username: username.value,
+                    email: email.value,
+                    password: password.value,
+                    DOB: dob.value
+                })
+            })
+                .then(res => res.json())
+                .then(data => {
+                    console.log(data);
+                    alert(data.message);
+                });
+        }
+
+        function login() {
+            fetch("http://localhost:3000/auth/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    email: loginEmail.value,
+                    password: loginPassword.value
+                })
+            })
+                .then(res => res.json())
+                .then(data => {
+                    console.log(data);
+                    alert(data.message);
+                });
+        }
+
+    </script>
+
+</body>
+
+</html>
